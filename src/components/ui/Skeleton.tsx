@@ -83,7 +83,7 @@ function TimelineSkeleton() {
   );
 }
 
-function PortfolioSkeleton() {
+function PortofolioSkeleton() {
   return (
     <>
       <SkeletonHeader />
@@ -183,7 +183,7 @@ const skeletons = {
   home: HomeSkeleton,
   about: ArticleSkeleton,
   experience: TimelineSkeleton,
-  portfolio: PortfolioSkeleton,
+  portofolio: PortofolioSkeleton,
   dashboard: DashboardSkeleton,
   contact: ContactSkeleton,
   guestbook: GuestbookSkeleton,
