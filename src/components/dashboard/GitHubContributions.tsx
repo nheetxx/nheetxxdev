@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SkeletonBlock } from "@/components/ui/Skeleton";
 
 type Contribution = {
   date: string;
@@ -114,9 +115,23 @@ export function GitHubContributions({ username }: { username: string }) {
       </div>
 
       {state.status === "loading" && (
-        <p role="status" className="mt-6 text-sm text-muted">
-          Loading contribution activity…
-        </p>
+        <div role="status" aria-label="Loading contribution activity" className="mt-6">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[0, 1, 2, 3].map((item) => (
+              <li key={item} className="terminal-chip border border-line bg-bg px-3 py-2.5">
+                <SkeletonBlock className="h-3 w-16" />
+                <SkeletonBlock className="mt-2 h-6 w-20" />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 overflow-hidden">
+            <div className="mx-auto grid w-max grid-flow-col grid-rows-7 auto-cols-[11px] gap-1">
+              {Array.from({ length: 364 }, (_, index) => (
+                <SkeletonBlock key={index} className="size-[11px] rounded-[2px]" />
+              ))}
+            </div>
+          </div>
+        </div>
       )}
 
       {state.status === "error" && (

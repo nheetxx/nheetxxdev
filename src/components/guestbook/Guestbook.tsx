@@ -4,12 +4,16 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import dynamic from "next/dynamic";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { SkeletonBlock } from "@/components/ui/Skeleton";
 
 const EmojiPicker = dynamic(() => import("emoji-picker-react"), {
   ssr: false,
   loading: () => (
-    <div className="terminal-window flex h-[360px] w-[300px] items-center justify-center border border-line bg-surface text-sm text-muted">
-      Loading emoji…
+    <div role="status" aria-label="Loading emoji picker" className="terminal-window h-[360px] w-[300px] border border-line bg-surface p-4">
+      <SkeletonBlock className="h-9 w-full" />
+      <div className="mt-4 grid grid-cols-8 gap-2">
+        {Array.from({ length: 32 }, (_, index) => <SkeletonBlock key={index} className="size-6" />)}
+      </div>
     </div>
   ),
 });
@@ -480,7 +484,19 @@ export function Guestbook() {
             </div>
 
             {loadingEntries ? (
-              <p role="status" className="mt-6 text-sm text-muted">Loading messages…</p>
+              <ol role="status" aria-label="Loading messages" className="mt-5 divide-y divide-line">
+                {[0, 1, 2].map((item) => (
+                  <li key={item} className="py-4 first:pt-0">
+                    <div className="flex items-center gap-3">
+                      <SkeletonBlock className="size-10 rounded-full" />
+                      <SkeletonBlock className="h-4 w-32" />
+                    </div>
+                    <SkeletonBlock className="mt-4 h-4 w-full" />
+                    <SkeletonBlock className="mt-2 h-4 w-3/4" />
+                    <SkeletonBlock className="mt-4 h-8 w-24" />
+                  </li>
+                ))}
+              </ol>
             ) : entries.length ? (
               <ol className="mt-5 flex max-h-[55dvh] flex-col divide-y divide-line overflow-y-auto overscroll-contain pr-2 md:max-h-none md:overflow-visible md:pr-0">
                 {entries.map((entry) => (

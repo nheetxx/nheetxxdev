@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SkeletonBlock } from "@/components/ui/Skeleton";
 
 const scoreLabels = [
   ["performance", "Performance"],
@@ -138,13 +139,19 @@ export function PageSpeedReport({
         </div>
       ) : (
         <>
-          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-live="polite">
+          <ul
+            className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4"
+            aria-live={loading ? "off" : "polite"}
+            aria-busy={loading}
+          >
             {scoreLabels.map(([category, label]) => {
               const score = report?.scores[category];
               return (
                 <li key={category} className="terminal-chip border border-line bg-bg px-3 py-4 text-center">
                   <span className={`block text-2xl font-semibold ${scoreColor(score)}`}>
-                    {loading ? "…" : score ?? "—"}
+                    {loading ? (
+                      <SkeletonBlock className="mx-auto h-7 w-12" />
+                    ) : score ?? "—"}
                   </span>
                   <span className="mt-1 block text-xs text-muted">{label}</span>
                 </li>
