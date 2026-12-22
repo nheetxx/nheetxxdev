@@ -9,6 +9,7 @@ export type Certificate = {
   issuer: string;
   date: string;
   image?: string;
+  hallOfFameUrl?: string;
 };
 
 export const certificates: Certificate[] = [
@@ -29,12 +30,14 @@ export const certificates: Certificate[] = [
     issuer: "Diskominfo Kutai Kartanegara",
     date: "8 December 2026",
     image: "/images/certificates/sertif3kukarkab.jpg",
+    hallOfFameUrl: "https://ttis.kukarkab.go.id/whitehat-etam",
   },
   {
     title: "Sumedang Computer Security Incident Response Team Appreciation",
     issuer: "Pemerintah Daerah Kabupaten Sumedang",
     date: "4 December 2026",
     image: "/images/certificates/sertif4sumedangkab.jpg",
+    hallOfFameUrl: "https://csirt.sumedangkab.go.id/hall-of-fame?search=Fajarin+Naufal+Al+Ghazir&month=all&year=all",
   },
   {
     title: "Participation Award",

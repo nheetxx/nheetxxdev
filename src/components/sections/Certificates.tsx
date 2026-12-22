@@ -1,4 +1,5 @@
 import { certificates } from "@/lib/data/skillset";
+import { isSafeHttpsUrl } from "@/lib/validate";
 
 export function Certificates() {
   return (
@@ -38,6 +39,16 @@ export function Certificates() {
                     <p className="mt-1 text-sm text-muted">
                       {certificate.issuer} · {certificate.date}
                     </p>
+                    {certificate.hallOfFameUrl && isSafeHttpsUrl(certificate.hallOfFameUrl) && (
+                      <a
+                        href={certificate.hallOfFameUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-block text-sm text-accent hover:underline"
+                      >
+                        View Hall of Fame
+                      </a>
+                    )}
                   </div>
                 </article>
               </li>
