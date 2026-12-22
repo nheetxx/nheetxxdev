@@ -46,6 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp vercel.json "$RUNNER_TEMP/vercel.json"
 
           if git ls-remote --exit-code --heads origin readme-preview >/dev/null; then
             git fetch origin refs/heads/readme-preview:refs/remotes/origin/readme-preview
@@ -55,7 +56,8 @@ jobs:
           fi
 
           cp "$RUNNER_TEMP/preview.png" preview.png
-          git add preview.png
+          cp "$RUNNER_TEMP/vercel.json" vercel.json
+          git add preview.png vercel.json
           if git diff --cached --quiet; then
             echo "Preview image is unchanged."
             exit 0
