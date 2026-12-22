@@ -115,7 +115,7 @@ Create the PageSpeed API key in Google Cloud after enabling the PageSpeed Insigh
 
 ## Supabase keepalive
 
-Vercel runs `/api/cron/supabase-keepalive` every three days to make a small read-only request to the guestbook table. Set `CRON_SECRET` in the Vercel project's environment variables; Vercel sends it as a bearer token when invoking the cron route. The route uses the public anon key and does not need a Supabase service-role key.
+Vercel runs `/api/cron/supabase-keepalive/` every three days to make a small read-only request to the guestbook table. Set `CRON_SECRET` in the Vercel project's environment variables; Vercel sends it as a bearer token when invoking the cron route. The route uses the public anon key and does not need a Supabase service-role key.
 
 This periodic request may help avoid inactivity pauses, but it does not guarantee that Supabase will keep a free project active. Check Supabase's current inactivity policy and project activity after deploying.
 
