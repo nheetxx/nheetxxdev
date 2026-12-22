@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectGrid } from "@/components/sections/ProjectGrid";
-import { Skills } from "@/components/sections/Skills";
+import { Certificates } from "@/components/sections/Certificates";
 import { projects } from "@/lib/data/projects";
 
 export const metadata: Metadata = { title: "Portofolio" };
@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Portofolio" };
 export default function Page() {
   return (
     <>
-      <Skills />
+      <Certificates />
       <ProjectGrid projects={projects} />
     </>
   );

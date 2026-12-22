@@ -18,4 +18,28 @@ export const certificates: Certificate[] = [
     date: "15 May 2026",
     image: "/images/certificates/sertif1hacktiv8.jpg",
   },
+  {
+    title: "Vulnerability Bug Report Appreciation",
+    issuer: "detikcom",
+    date: "15 December 2026",
+    image: "/images/certificates/sertif2detikcom.jpg",
+  },
+  {
+    title: "Electronic System Security Coordination Appreciation",
+    issuer: "Diskominfo Kutai Kartanegara",
+    date: "8 December 2026",
+    image: "/images/certificates/sertif3kukarkab.jpg",
+  },
+  {
+    title: "Sumedang Computer Security Incident Response Team Appreciation",
+    issuer: "Pemerintah Daerah Kabupaten Sumedang",
+    date: "4 December 2026",
+    image: "/images/certificates/sertif4sumedangkab.jpg",
+  },
+  {
+    title: "Participation Award",
+    issuer: "Hackathon Berantas Web Ilegal di Indonesia",
+    date: "5–10 December 2026",
+    image: "/images/certificates/sertif5hackathon.jpg",
+  },
 ];
