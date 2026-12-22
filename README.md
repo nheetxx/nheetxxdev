@@ -14,7 +14,9 @@ Information Systems student focused on cybersecurity, ethical hacking, responsib
 ![Supabase](https://img.shields.io/badge/Supabase-0B0D12?style=for-the-badge&logo=supabase&logoColor=3ECF8E)
 ![Vercel](https://img.shields.io/badge/Vercel-0B0D12?style=for-the-badge&logo=vercel&logoColor=white)
 
-<img src="https://s.wordpress.com/mshots/v1/https://fajarinnaufal.vercel.app?v=2&w=1000&h=500" alt="Preview" width="820">
+<img src="https://raw.githubusercontent.com/nheetxx/nheetxxdev/readme-preview/preview.png" alt="Website preview" width="820">
+
+The preview is refreshed automatically after a successful Vercel production deployment.
 
 </div>
 
