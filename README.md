@@ -109,8 +109,15 @@ Set these values in `.env.local` for local development and in your hosting provi
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public anon key for guestbook data and authentication |
 | `PAGESPEED_API_KEY` | Google PageSpeed Insights API key; used server-side only |
+| `CRON_SECRET` | Secret bearer token used to authorize the scheduled Supabase keepalive request |
 
 Create the PageSpeed API key in Google Cloud after enabling the PageSpeed Insights API. Never commit `.env.local`, provider secrets, or the PageSpeed API key.
+
+## Supabase keepalive
+
+Vercel runs `/api/cron/supabase-keepalive` every three days to make a small read-only request to the guestbook table. Set `CRON_SECRET` in the Vercel project's environment variables; Vercel sends it as a bearer token when invoking the cron route. The route uses the public anon key and does not need a Supabase service-role key.
+
+This periodic request may help avoid inactivity pauses, but it does not guarantee that Supabase will keep a free project active. Check Supabase's current inactivity policy and project activity after deploying.
 
 ## Supabase setup
 
