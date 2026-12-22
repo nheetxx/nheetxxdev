@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { nav } from "@/lib/data/nav";
+import { homeTitle, siteDescription, siteName, siteUrl } from "@/lib/seo";
 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
 
@@ -33,9 +34,23 @@ const csp = [
 ].join("; ");
 
 export const metadata: Metadata = {
-  title: { default: "nheetxx", template: "%s | nheetxx" },
-  description: "Information Systems student focused on cybersecurity, ethical hacking, and responsible vulnerability disclosure.",
-  openGraph: { type: "website", locale: "en_US" },
+  metadataBase: new URL(siteUrl),
+  title: { default: homeTitle, template: `%s | ${siteName}` },
+  description: siteDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName,
+    title: homeTitle,
+    description: siteDescription,
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: homeTitle,
+    description: siteDescription,
+  },
 };
 export const viewport: Viewport = { themeColor: "#0b0d12", width: "device-width", initialScale: 1 };
 

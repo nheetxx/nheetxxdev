@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
 import { dashboardLinks } from "@/lib/data/dashboard";
 import { GitHubContributions } from "@/components/dashboard/GitHubContributions";
 import { PageSpeedReport } from "@/components/dashboard/PageSpeedReport";
 import { isSafeHttpsUrl } from "@/lib/validate";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const metadata = createPageMetadata(
+  "Dashboard",
+  "Live PageSpeed Insights scores and GitHub contribution activity for Fajarin Naufal Al Ghazir’s portfolio website.",
+  "/dashboard/",
+  true,
+);
 
 const websiteUrl = isSafeHttpsUrl(dashboardLinks.websiteUrl)
   ? dashboardLinks.websiteUrl
