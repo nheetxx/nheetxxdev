@@ -13,7 +13,7 @@ export function Contact() {
         <h1 id="contact-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Contact
         </h1>
-        <p className="mt-2 text-sm text-muted">Have a question or want to work together? Send me a message.</p>
+        <p className="mt-2 text-sm text-muted">Have a responsible security or web development opportunity? I’d be glad to hear from you.</p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)]">

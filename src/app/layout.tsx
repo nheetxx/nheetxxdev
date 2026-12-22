@@ -34,7 +34,7 @@ const csp = [
 
 export const metadata: Metadata = {
   title: { default: "nheetxx", template: "%s | nheetxx" },
-  description: "Information Systems student at Universitas Trunojoyo Madura with an interest in cybersecurity.",
+  description: "Information Systems student focused on cybersecurity, ethical hacking, and responsible vulnerability disclosure.",
   openGraph: { type: "website", locale: "en_US" },
 };
 export const viewport: Viewport = { themeColor: "#0b0d12", width: "device-width", initialScale: 1 };

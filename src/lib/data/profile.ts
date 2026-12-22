@@ -1,7 +1,7 @@
 export const profile = {
-  name: "NheetXX",
-  role: "Cybersecurity Student",
-  tagline: "Information Systems student at Universitas Trunojoyo Madura, interested in cybersecurity and building for the web.",
+  name: "Fajarin Naufal Al Ghazir",
+  role: "Information Systems Student | Cybersecurity & Ethical Hacking",
+  tagline: "Information Systems student focused on cybersecurity and ethical hacking, with hands-on experience in responsible vulnerability reporting and web development.",
   location: "Pamekasan, East Java, Indonesia",
   contactEmail: "fnaufal.dev@gmail.com",
   imageUrl: "/images/photo.jpg",

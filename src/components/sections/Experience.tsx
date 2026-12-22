@@ -10,7 +10,7 @@ export function Experience() {
         <h1 id="exp-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Experience
         </h1>
-        <p className="mt-2 text-sm text-muted">A timeline of my work, education, and projects.</p>
+        <p className="mt-2 text-sm text-muted">My education and cybersecurity learning journey.</p>
       </header>
 
       <ol className="relative flex flex-col gap-5 border-l border-line pl-6">

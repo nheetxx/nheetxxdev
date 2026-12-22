@@ -1,8 +1,8 @@
 export const experiences = [
   {
     role: "Undergraduate studies",
-    organization: "Trunojoyo University Madura",
+    organization: "Universitas Trunojoyo Madura",
     period: "2026 – Present",
-    description: "Information Systems major, with a specialization in cybersecurity.",
+    description: "Studying Information Systems while building a foundation in cybersecurity, ethical hacking, and responsible vulnerability disclosure.",
   },
 ];

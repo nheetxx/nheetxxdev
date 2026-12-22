@@ -1,14 +1,14 @@
 export const aboutSections = [
   {
-    title: "A little about me",
+    title: "About me",
     paragraphs: [
-      "I am a student at the University of Trunojoyo Madura with a deep interest in system development and technology analysis. I focus on the inner workings of software and infrastructure, employing an efficient and structured approach.",
+      "I’m an Information Systems student at Universitas Trunojoyo Madura with a growing focus on cybersecurity and ethical hacking. I’m interested in understanding how web applications and systems work, and how they can be made more secure.",
     ],
   },
   {
-    title: "What I’m interested in",
+    title: "My approach",
     paragraphs: [
-      "I am currently continuing to learn and hone my skills through code exploration, network analysis, and solving various technical challenges. I believe that system quality and reliability are built upon a solid foundational understanding.",
+      "I’m developing my skills through web and security projects, practical exercises, and responsible vulnerability reporting. I value ethical testing, clear communication, and sharing findings responsibly.",
     ],
   },
 ];

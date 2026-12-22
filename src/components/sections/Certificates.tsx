@@ -11,7 +11,7 @@ export function Certificates() {
         <h1 id="portfolio-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Portofolio
         </h1>
-        <p className="mt-2 text-sm text-muted">Certificates and selected projects.</p>
+        <p className="mt-2 text-sm text-muted">Certificates, security recognition, and selected projects.</p>
       </header>
 
       <section aria-labelledby="certificates-title" className="flex flex-col gap-5">
@@ -19,7 +19,7 @@ export function Certificates() {
           <h2 id="certificates-title" className="text-2xl font-semibold tracking-tight">
             Certificates
           </h2>
-          <p className="mt-2 text-sm text-muted">Certificates and learning milestones.</p>
+          <p className="mt-2 text-sm text-muted">Certificates and recognition for learning, participation, and responsible vulnerability reporting.</p>
         </div>
 
         {certificates.length > 0 ? (

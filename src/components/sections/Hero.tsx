@@ -37,7 +37,7 @@ export function Hero() {
       <div className="mt-3 flex flex-col gap-4">
         <header>
           <h1 id="hero-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            {"Fajarin Naufal Al Ghazir"}
+            {profile.name}
           </h1>
           <p className="mt-1 text-sm font-medium text-muted">{profile.role}</p>
         </header>
@@ -69,7 +69,7 @@ export function Hero() {
           <div>
             <h2 className="text-lg font-semibold">Let’s work together</h2>
             <p className="mt-2 max-w-md text-sm leading-6 text-muted">
-              Have a cybersecurity or web project in mind? I’d be glad to hear about it.
+              Interested in responsible security testing or a web project? I’d be glad to hear about it.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
