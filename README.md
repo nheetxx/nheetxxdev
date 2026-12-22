@@ -2,12 +2,13 @@
 
 # nheetxx_
 
-**Personal site of Fajarin Naufal Al Ghazir**<br>
-Information Systems student · cybersecurity · building for the web
+**Personal portfolio of Fajarin Naufal Al Ghazir**<br>
+Information Systems student focused on cybersecurity, ethical hacking, responsible vulnerability disclosure, and web development.
 
 [**fajarinnaufal.vercel.app**](https://fajarinnaufal.vercel.app)
 
 ![Next.js](https://img.shields.io/badge/Next.js-0B0D12?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-0B0D12?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-0B0D12?style=for-the-badge&logo=typescript&logoColor=3178C6)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0B0D12?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
 ![Supabase](https://img.shields.io/badge/Supabase-0B0D12?style=for-the-badge&logo=supabase&logoColor=3ECF8E)
@@ -19,66 +20,66 @@ Information Systems student · cybersecurity · building for the web
 
 ---
 
-## What's inside
+## About
 
-Most portofolio sites are a static page with a list of skills. This one has two parts that actually do something:
+This site brings together my background, selected projects, certificates, and recognition for responsible vulnerability reporting. It also includes a few interactive features:
 
-**A live dashboard.** `/dashboard` shows the site's own Lighthouse scores (performance, accessibility, best practices, SEO) for mobile and desktop, pulled from Google PageSpeed Insights and refreshed hourly. Right below it is my GitHub contribution graph for the past year. If I ship something that tanks the score, it's visible to everyone, including me.
+- **Portfolio:** Certificates, security recognition and Hall of Fame links, followed by selected projects.
+- **Dashboard:** Google PageSpeed Insights scores for mobile and desktop, plus my GitHub contribution activity from the past year.
+- **Guestbook:** Visitors can post messages, reply, and react after signing in with Google or GitHub through Supabase Auth.
 
-**A guestbook with real auth.** `/guestbook` lets visitors leave a message after signing in with Google or GitHub through Supabase Auth. The site never sees a password. Messages are public, and I moderate them directly in Supabase.
-
-> **⚠️ ACCOUNT SECURITY — YOUR GOOGLE/GITHUB PASSWORD IS NEVER SHARED WITH THIS SITE.**
+> **Account security**
 >
-> Sign-in is handled by Google or GitHub through Supabase Auth. This site cannot see your password, access your inbox or private files, or use your account to act elsewhere. The guestbook uses your account only to identify you and let you post, react to, or remove your own reactions on guestbook messages. It displays your profile name and avatar with your public messages. If the provider's consent screen asks for access that does not look limited to signing in, cancel and do not approve it.
-
-Guestbook comments and replies have a database-enforced 30-second cooldown per account. Reactions are limited to one per account on each message; clicking your reaction removes it, and choosing another emoji changes it. Apply the latest `supabase/schema.sql` to enable these rules.
-
-The rest is the usual set, kept short:
+> Your Google or GitHub password is handled by that provider and is never shared with this site. Guestbook messages and replies are public. Your display name and avatar may appear beside them. Only approve the sign-in if the provider asks for access you expect.
 
 | Route | Content |
 | --- | --- |
-| `/` | Intro and links |
-| `/about` | Background and what I'm learning |
-| `/portofolio` | Skills, certificates, and selected projects |
-| `/experience` | Education and work timeline |
-| `/dashboard` | Live PageSpeed scores and GitHub activity |
-| `/guestbook` | Public visitor messages |
-| `/contact` | Get in touch |
+| `/` | Introduction, profile, and social links |
+| `/about/` | Background, interests, and approach |
+| `/portofolio/` | Certificates, recognition, and selected projects |
+| `/experience/` | Education and cybersecurity learning journey |
+| `/dashboard/` | PageSpeed scores and GitHub contribution activity |
+| `/guestbook/` | Public messages, replies, and reactions |
+| `/contact/` | Contact form and social links |
+
+The legacy `/skillset/` route redirects to `/portofolio/`.
 
 ## Design
 
-The site uses JetBrains Mono and a cool, dark Arch Linux / Hyprland-inspired palette. Terminal-style panels share a consistent title bar, while blue is reserved for interactive accents. On mobile, the menu button floats over the page and opens the existing navigation drawer.
+The interface uses JetBrains Mono with a dark, terminal-inspired palette and blue accents. Shared terminal-style panels keep the visual language consistent, while the responsive navigation adapts to smaller screens.
 
 ## How the data flows
 
 ```mermaid
 flowchart LR
-    V[Visitor] --> S[Next.js on Vercel]
-    S -->|server-side, API key stays private| P[PageSpeed Insights]
-    S --> G[GitHub contributions]
-    S -->|messages| DB[(Supabase)]
-    V -.->|Google / GitHub OAuth| DB
+    V[Visitor's browser] --> N[Next.js on Vercel]
+    N -->|server API route; key stays private| P[Google PageSpeed Insights]
+    V -->|contribution activity| G[GitHub Contributions API]
+    V -->|guestbook data and auth| DB[(Supabase)]
+    DB -.->|OAuth| O[Google or GitHub]
 ```
 
-The dashboard renders first, then client-side requests load the live numbers, so a slow external API never blocks the page. The PageSpeed key is only read on the server and never reaches the browser.
+PageSpeed requests go through a server-side API route and are cached for an hour. The PageSpeed API key is only read on the server. GitHub contribution activity and guestbook data are loaded by the browser from their respective services.
 
 ## Stack
 
 | Layer | Tech | Used for |
 | --- | --- | --- |
-| Framework | Next.js, TypeScript | Pages, routing, server-side calls |
-| Styling | Tailwind CSS | UI |
-| Data fetching | React client-side requests | Live data on the dashboard and guestbook |
-| Backend | Supabase | Guestbook messages and Google / GitHub login |
-| Hosting | Vercel | Deployment |
+| Framework | Next.js, React, TypeScript | App Router pages, UI, and API routes |
+| Styling | Tailwind CSS | Responsive interface |
+| Backend and auth | Supabase | Guestbook data and Google/GitHub sign-in |
+| External data | Google PageSpeed Insights, GitHub Contributions API | Dashboard metrics |
+| Hosting | Vercel | Production deployment |
 
 ## Repo layout
 
 ```
-.github/workflows/   CI
-public/images/       static images and certificates
-src/                 application code
-supabase/            database setup
+.github/workflows/       CI workflow
+public/images/           Profile and certificate images
+src/app/                 App Router pages and API routes
+src/components/          Page sections and shared UI
+src/lib/data/            Profile, project, and page content
+supabase/schema.sql      Guestbook tables, policies, and functions
 ```
 
 ## Run locally
@@ -87,48 +88,54 @@ supabase/            database setup
 git clone https://github.com/nheetxx/nheetxxdev.git
 cd nheetxxdev
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000). To verify a production build, run:
+
+```bash
+npm run build
+```
 
 ## Environment variables
 
-Copy the template and fill in your own values:
-
-```bash
-cp .env.example .env.local
-```
+Set these values in `.env.local` for local development and in your hosting provider's environment settings for deployment:
 
 | Variable | Used for |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public (anon) key, used by the guestbook and auth |
-| `PAGESPEED_API_KEY` | Google PageSpeed Insights API key for the dashboard (server-side only) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public anon key for guestbook data and authentication |
+| `PAGESPEED_API_KEY` | Google PageSpeed Insights API key; used server-side only |
 
-The PageSpeed key comes from Google Cloud: enable the PageSpeed Insights API on a project and create an API key.
+Create the PageSpeed API key in Google Cloud after enabling the PageSpeed Insights API. Never commit `.env.local`, provider secrets, or the PageSpeed API key.
 
 ## Supabase setup
 
-1. Create a Supabase project and put its URL and anon key into `.env.local`.
-2. Set up the database using the files in `supabase/`.
-3. In Authentication → Providers, enable Google and GitHub. In Authentication → URL Configuration, add these app URLs to **Redirect URLs**:
+1. Create a Supabase project and add its URL and anon key to `.env.local`.
+2. Apply [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL Editor to set up the guestbook tables, access policies, reactions, and rate limit.
+3. In **Authentication → Sign In / Providers**, enable Google and GitHub and configure each provider's OAuth credentials:
+   - Create a Google OAuth client in Google Cloud, or a GitHub OAuth App in GitHub Developer Settings.
+   - Set each provider's **Authorization callback URL** to the Supabase callback URL shown in its provider settings (usually `https://<project-ref>.supabase.co/auth/v1/callback`).
+   - Add the provider's Client ID and Client Secret in Supabase. Keep secrets in Supabase settings; do not put them in the frontend or commit them.
+4. In **Authentication → URL Configuration**, set the **Site URL** to your site's origin and add the app callback paths to **Redirect URLs**:
    - `http://localhost:3000/guestbook/` for local development
    - `https://fajarinnaufal.vercel.app/guestbook/` for production
 
-   The guestbook redirects back to the page where sign-in started, so each deployed domain must be allowed here. Keep the OAuth provider callback URL set to the Supabase callback URL shown in Supabase; it is separate from these app redirect URLs.
+   Add the corresponding `/guestbook/` URL for any custom or preview domain you use. This app redirect URL is different from the OAuth provider callback URL configured in Google or GitHub.
+
+The guestbook enforces a 30-second cooldown between messages and replies per account. Each account can have one reaction per message; selecting the same reaction again removes it, and selecting a different one changes it.
 
 ## Privacy and security
 
-- **Your account stays yours.** Google/GitHub handles the sign-in, and Supabase Auth handles the login session. This site does not receive or store your provider password, and it has no feature to read your email inbox, private files, or private repositories, or to post on your behalf outside this guestbook.
-- **What sign-in is for.** It identifies your guestbook account so you can post messages and replies and manage your own reactions. The app uses your profile name (or email name as a fallback) and avatar for display. Supabase Auth may retain account details needed to maintain your sign-in; your provider password is not among them.
-- **What becomes public.** Guestbook messages and replies are visible to visitors. Your display name and avatar may appear beside them. Do not post information you want to keep private.
-- **What is stored.** Messages and reactions are stored in the site's Supabase database. The site owner can moderate messages there. You can remove your own reactions in the guestbook; contact the site owner if you want a message removed.
-- **You control provider access.** You can review or revoke the site's connection from your Google or GitHub account settings. Only approve the sign-in if the provider consent screen shows permissions you expect.
-- **Secrets.** The PageSpeed API key is only used on the server. The Supabase anon key is public by design; access to data is controlled on the Supabase side.
+- Google and GitHub handle sign-in; Supabase Auth manages the session. The site does not receive your provider password.
+- Guestbook messages and replies are public. Your provider profile name and avatar may be displayed with your posts.
+- The site uses the account only for guestbook identity and actions. Do not approve unexpected permissions or post information you want to keep private.
+- Review or revoke provider access in your Google or GitHub account settings. Contact me if you need a guestbook message removed.
+- The Supabase anon key is public by design; database access is controlled by Supabase policies. The PageSpeed API key stays server-side.
 
-Found a security issue? Please message me directly on [LinkedIn](https://www.linkedin.com/in/fajarinnaufal) instead of opening a public issue.
+Found a security issue? Please report it privately via [LinkedIn](https://www.linkedin.com/in/fajarinnaufal) instead of opening a public issue.
 
 ## Contact
 
-[GitHub](https://github.com/nheetxx) · [LinkedIn](https://www.linkedin.com/in/fajarinnaufal) · [Instagram](https://www.instagram.com/nheetxx) · [Guestbook](https://fajarinnaufal.vercel.app/guestbook)
+[GitHub](https://github.com/nheetxx) · [LinkedIn](https://www.linkedin.com/in/fajarinnaufal) · [Instagram](https://www.instagram.com/nheetxx) · [Guestbook](https://fajarinnaufal.vercel.app/guestbook/)
